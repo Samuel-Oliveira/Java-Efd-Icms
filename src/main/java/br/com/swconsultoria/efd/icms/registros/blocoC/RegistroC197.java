@@ -17,6 +17,7 @@ public class RegistroC197 {
     private String aliq_icms;
     private String vl_icms;
     private String vl_outros;
+    private String ind_beneficio;
 
     /**
      * @return the cod_aj
@@ -141,5 +142,19 @@ public class RegistroC197 {
         result = 31 * result + (getCod_item() != null ? getCod_item().hashCode() : 0);
         result = 31 * result + (getAliq_icms() != null ? getAliq_icms().hashCode() : 0);
         return result;
+    }
+
+    /**
+     * @return the ind_beneficio
+     */
+    public String getInd_beneficio() {
+        return ind_beneficio;
+    }
+
+    /**
+     * @param ind_beneficio the ind_beneficio to set
+     */
+    public void setInd_beneficio(String ind_beneficio) {
+        this.ind_beneficio = ind_beneficio;
     }
 }

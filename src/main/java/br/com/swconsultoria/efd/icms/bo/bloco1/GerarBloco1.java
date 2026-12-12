@@ -235,7 +235,7 @@ public class GerarBloco1 {
                             // REGISTRO1921
                             if (!Util.isEmpty(registro1920.getRegistro1921())) {
                                 registro1920.getRegistro1921().forEach(registro1921 -> {
-                                    GerarRegistro1921.gerar(registro1921, sbr);
+                                    GerarRegistro1921.gerar(efdIcms, registro1921, sbr);
                                     efdIcms.getContadoresBloco1().incrementar(Bloco1Enum.Registro1921);
 
                                     // REGISTRO1922
