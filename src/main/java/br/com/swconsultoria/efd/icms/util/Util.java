@@ -19,6 +19,7 @@ public final class Util {
     private static final LocalDate dataVersao2024 = LocalDate.of(2023, 12, 31);
     private static final LocalDate dataVersao2025 = LocalDate.of(2024, 12, 31);
     private static final LocalDate dataVersao2026 = LocalDate.of(2025, 12, 31);
+    private static final LocalDate dataVersao2027 = LocalDate.of(2026, 12, 31);
 
     /**
      * Construtor privado para garantir o Singleton.
@@ -89,6 +90,10 @@ public final class Util {
         return strToDate(dataStr).isAfter(dataVersao2026);
     }
 
+    public static boolean versao2027(String dataStr) {
+        return strToDate(dataStr).isAfter(dataVersao2027);
+    }
+
     private static LocalDate strToDate(String dataStr) {
         return LocalDate.of(Integer.parseInt(dataStr.substring(4, 8)), Integer.parseInt(dataStr.substring(2, 4)), Integer.parseInt(dataStr.substring(0, 2)));
     }
@@ -116,7 +121,9 @@ public final class Util {
     }
 
     public static String getCodVersao(EfdIcms efdIcms) {
-        if (versao2026(efdIcms.getBloco0().getRegistro0000().getDt_ini())) {
+        if (versao2027(efdIcms.getBloco0().getRegistro0000().getDt_ini())) {
+            return "021";
+        } else if (versao2026(efdIcms.getBloco0().getRegistro0000().getDt_ini())) {
             return "020";
         } else if (versao2025(efdIcms.getBloco0().getRegistro0000().getDt_ini())) {
             return "019";

@@ -37,7 +37,7 @@ public class GerarBlocoE {
                     // REGISTROE111
                     if (!Util.isEmpty(registroE110.getRegistroE111())) {
                         registroE110.getRegistroE111().forEach(registroE111 -> {
-                            GerarRegistroE111.gerar(registroE111, sbr);
+                            GerarRegistroE111.gerar(efdIcms, registroE111, sbr);
                             efdIcms.getContadoresBlocoE().incrementar(BlocoEEnum.RegistroE111);
 
                             // REGISTROE112
@@ -93,7 +93,7 @@ public class GerarBlocoE {
                     // REGISTROE220
                     if (!Util.isEmpty(registroE210.getRegistroE220())) {
                         registroE210.getRegistroE220().forEach(registroE220 -> {
-                            GerarRegistroE220.gerar(registroE220, sbr);
+                            GerarRegistroE220.gerar(efdIcms, registroE220, sbr);
                             efdIcms.getContadoresBlocoE().incrementar(BlocoEEnum.RegistroE220);
 
                             // REGISTROE230

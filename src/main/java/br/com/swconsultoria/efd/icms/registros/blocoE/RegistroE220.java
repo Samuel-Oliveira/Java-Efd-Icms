@@ -18,6 +18,7 @@ public class RegistroE220 {
     private String cod_aj_apur;
     private String descr_compl_aj;
     private String vl_aj_apur;
+    private String ind_beneficio;
     private List<RegistroE230> registroE230;
     private List<RegistroE240> registroE240;
 
@@ -90,4 +91,17 @@ public class RegistroE220 {
         return registroE240;
     }
 
+    /**
+     * @return the ind_beneficio
+     */
+    public String getInd_beneficio() {
+        return ind_beneficio;
+    }
+
+    /**
+     * @param ind_beneficio the ind_beneficio to set
+     */
+    public void setInd_beneficio(String ind_beneficio) {
+        this.ind_beneficio = ind_beneficio;
+    }
 }
