@@ -43,6 +43,7 @@ public class Leiaute2027Test {
     @Test
     public void codigoDaVersaoDoLeiaute() {
         assertEquals("021", Util.getCodVersao(efdIcms("01012027")));
+        assertEquals("020", Util.getCodVersao(efdIcms("31122026")));
         assertEquals("020", Util.getCodVersao(efdIcms("01122026")));
     }
 
@@ -70,10 +71,12 @@ public class Leiaute2027Test {
                 GerarRegistroE220.gerar(efdIcms("01012027"), registroE220, new StringBuilder()).toString());
         assertEquals("|E220|RS130708||2,00|\n",
                 GerarRegistroE220.gerar(efdIcms("01122026"), registroE220, new StringBuilder()).toString());
+        assertEquals("|E220|RS130708||2,00|\n", GerarRegistroE220.gerar(registroE220, new StringBuilder()).toString());
         assertEquals("|1921|RS001900||3,00|9|\n",
                 GerarRegistro1921.gerar(efdIcms("01012027"), registro1921, new StringBuilder()).toString());
         assertEquals("|1921|RS001900||3,00|\n",
                 GerarRegistro1921.gerar(efdIcms("01122026"), registro1921, new StringBuilder()).toString());
+        assertEquals("|1921|RS001900||3,00|\n", GerarRegistro1921.gerar(registro1921, new StringBuilder()).toString());
     }
 
     @Test
@@ -98,15 +101,23 @@ public class Leiaute2027Test {
         assertEquals("|C197|RS10000001|||||1,00||2|\n",
                 GerarRegistroC197.gerar(efdIcms("01012027"), registroC197, new StringBuilder()).toString());
         assertEquals("|C197|RS10000001|||||1,00||\n",
-                GerarRegistroC197.gerar(efdIcms("01122026"), registroC197, new StringBuilder()).toString());
+                GerarRegistroC197.gerar(efdIcms("31122026"), registroC197, new StringBuilder()).toString());
+        assertEquals("|C197|RS10000001|||||1,00||\n", GerarRegistroC197.gerar(registroC197, new StringBuilder()).toString());
         assertEquals("|C597|RS10000001|||||1,00||3|\n",
                 GerarRegistroC597.gerar(efdIcms("01012027"), registroC597, new StringBuilder()).toString());
+        assertEquals("|C597|RS10000001|||||1,00||\n",
+                GerarRegistroC597.gerar(efdIcms("01122026"), registroC597, new StringBuilder()).toString());
+        assertEquals("|C597|RS10000001|||||1,00||\n", GerarRegistroC597.gerar(registroC597, new StringBuilder()).toString());
         assertEquals("|D197|RS10000001|||||1,00||0|\n",
                 GerarRegistroD197.gerar(efdIcms("01012027"), registroD197, new StringBuilder()).toString());
+        assertEquals("|D197|RS10000001|||||1,00||\n",
+                GerarRegistroD197.gerar(efdIcms("01122026"), registroD197, new StringBuilder()).toString());
+        assertEquals("|D197|RS10000001|||||1,00||\n", GerarRegistroD197.gerar(registroD197, new StringBuilder()).toString());
         assertEquals("|D737|RS10000001|||||1,00||1|\n",
                 GerarRegistroD737.gerar(efdIcms("01012027"), registroD737, new StringBuilder()).toString());
         assertEquals("|D737|RS10000001|||||1,00||\n",
                 GerarRegistroD737.gerar(efdIcms("01122026"), registroD737, new StringBuilder()).toString());
+        assertEquals("|D737|RS10000001|||||1,00||\n", GerarRegistroD737.gerar(registroD737, new StringBuilder()).toString());
     }
 
     @Test
@@ -119,5 +130,6 @@ public class Leiaute2027Test {
                 GerarRegistroC180.gerar(efdIcms("01012027"), registroC180, new StringBuilder()).toString());
         assertEquals("|C180|1||||||||||\n",
                 GerarRegistroC180.gerar(efdIcms("01122026"), registroC180, new StringBuilder()).toString());
+        assertEquals("|C180|1||||||||||\n", GerarRegistroC180.gerar(registroC180, new StringBuilder()).toString());
     }
 }
