@@ -13,6 +13,7 @@ public class RegistroD737 {
     private String aliq_icms;
     private String vl_icms;
     private String vl_outros;
+    private String ind_beneficio;
 
     public String getCod_aj() {
         return cod_aj;
@@ -68,6 +69,14 @@ public class RegistroD737 {
 
     public void setVl_outros(String vl_outros) {
         this.vl_outros = vl_outros;
+    }
+
+    public String getInd_beneficio() {
+        return ind_beneficio;
+    }
+
+    public void setInd_beneficio(String ind_beneficio) {
+        this.ind_beneficio = ind_beneficio;
     }
 
     /**

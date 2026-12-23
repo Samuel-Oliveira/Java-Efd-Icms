@@ -18,6 +18,7 @@ public class Registro1921 {
     private String cod_aj_apur;
     private String descr_compl_aj;
     private String vl_aj_apur;
+    private String ind_beneficio;
     private List<Registro1922> registro1922;
     private List<Registro1923> registro1923;
 
@@ -61,6 +62,14 @@ public class Registro1921 {
      */
     public void setVl_aj_apur(String vl_aj_apur) {
         this.vl_aj_apur = vl_aj_apur;
+    }
+
+    public String getInd_beneficio() {
+        return ind_beneficio;
+    }
+
+    public void setInd_beneficio(String ind_beneficio) {
+        this.ind_beneficio = ind_beneficio;
     }
 
     /**

@@ -213,7 +213,7 @@ public class GerarBlocoC {
                         if (Util.versao2020(efdIcms.getBloco0().getRegistro0000().getDt_ini())) {
                             // REGISTROC180
                             if (!Util.isEmpty(registroC170.getRegistroC180())) {
-                                GerarRegistroC180.gerar(registroC170.getRegistroC180(), sbr);
+                                GerarRegistroC180.gerar(efdIcms, registroC170.getRegistroC180(), sbr);
                                 efdIcms.getContadoresBlocoC().incrementar(BlocoCEnum.RegistroC180);
                             }
                         }
@@ -272,7 +272,7 @@ public class GerarBlocoC {
                         // REGISTROC197
                         if (!Util.isEmpty(registroC195.getRegistroC197())) {
                             registroC195.getRegistroC197().forEach(registroC197 -> {
-                                GerarRegistroC197.gerar(registroC197, sbr);
+                                GerarRegistroC197.gerar(efdIcms, registroC197, sbr);
                                 efdIcms.getContadoresBlocoC().incrementar(BlocoCEnum.RegistroC197);
                             });
                         }
@@ -488,7 +488,7 @@ public class GerarBlocoC {
                             // REGISTROC597
                             if (!Util.isEmpty(registroC595.getRegistroC597())) {
                                 registroC595.getRegistroC597().forEach(registroC597 -> {
-                                    GerarRegistroC597.gerar(registroC597, sbr);
+                                    GerarRegistroC597.gerar(efdIcms, registroC597, sbr);
                                     efdIcms.getContadoresBlocoC().incrementar(BlocoCEnum.RegistroC597);
                                 });
                             }

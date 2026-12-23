@@ -23,6 +23,7 @@ public class RegistroC180 {
     private String vl_unit_fcp_st_conv;
     private String cod_da;
     private String num_da;
+    private String cod_prod;
 
     /**
      * @return the reg
@@ -109,5 +110,13 @@ public class RegistroC180 {
 
     public void setNum_da(String num_da) {
         this.num_da = num_da;
+    }
+
+    public String getCod_prod() {
+        return cod_prod;
+    }
+
+    public void setCod_prod(String cod_prod) {
+        this.cod_prod = cod_prod;
     }
 }
