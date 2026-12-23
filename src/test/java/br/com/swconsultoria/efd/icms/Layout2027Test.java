@@ -30,7 +30,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
  */
 public class Layout2027Test {
 
-    private static final EfdIcms EFD_2026 = efdIcms("01122026");
+    private static final EfdIcms EFD_2026 = efdIcms("31122026");
     private static final EfdIcms EFD_2027 = efdIcms("01012027");
 
     private static EfdIcms efdIcms(String dtIni) {

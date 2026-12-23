@@ -30,11 +30,13 @@ jobs:
           cache: maven
 
       - name: Verify release version
+        env:
+          INPUT_VERSION: ${{ github.event.inputs.version }}
         run: |
           # O pom e a fonte da verdade da versao. Reescrever o pom aqui, com
           # versions:set, era desnecessario e deixava o deploy depender de uma
           # etapa a mais; esta etapa so confere que pom e tag concordam.
-          VERSION="${{ github.event.inputs.version }}"
+          VERSION="$INPUT_VERSION"
           if [ -z "$VERSION" ]; then
             VERSION="${GITHUB_REF_NAME}"
           fi
@@ -49,16 +51,15 @@ jobs:
           HELP=org.apache.maven.plugins:maven-help-plugin:3.5.1:evaluate
           if ! POM_VERSION=$(mvn -q -DforceStdout $HELP -Dexpression=project.version); then
             mvn $HELP -Dexpression=project.version || true
-            echo "Nao foi possivel ler a versao do pom; nada foi publicado." >&2
+            echo "Nao foi possivel ler a versao do pom; nada foi publicado no Maven Central." >&2
             exit 1
           fi
           if [ "$VERSION" != "$POM_VERSION" ]; then
             echo "Versao pedida ($VERSION) difere da do pom ($POM_VERSION)." >&2
-            echo "Ajuste o pom e refaca a tag; nada foi publicado." >&2
+            echo "Ajuste o pom e refaca a tag; nada foi publicado no Maven Central." >&2
             exit 1
           fi
           echo "Publicando versao $VERSION"
-          echo "RELEASE_VERSION=$VERSION" >> $GITHUB_ENV
 
       - name: Build and test with Java 8
         run: |

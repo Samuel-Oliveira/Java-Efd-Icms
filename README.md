@@ -37,6 +37,7 @@ ________________________________________________________________________________
 - Layout 2027 (leiaute 021), conforme manual 3.2.5 e Nota Técnica 2026.001 v1.0. Os campos abaixo só são gerados quando `DT_INI` do Registro 0000 for a partir de 01/01/2027:
   - `IND_BENEFICIO` nos registros C197, C597, D197, D737, E111, E220 e 1921.
   - `COD_PROD` no registro C180.
+  - `IND_BENEFICIO` é obrigatório sempre em E111, E220 e 1921; em C197, C597, D197 e D737, quando o terceiro dígito do `COD_AJ` for diferente de 9. A lib não valida.
 
 ## v3.21.2 - 26/09/2026
 
