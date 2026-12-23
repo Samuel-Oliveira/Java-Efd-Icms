@@ -1,4 +1,4 @@
-# Java-Efd-Icms [![MIT License](https://img.shields.io/github/license/Samuel-Oliveira/Java-Efd-Icms.svg) ](https://github.com/Samuel-Oliveira/Java-Efd-Icms/blob/master/LICENSE) [![Maven Central](https://img.shields.io/maven-central/v/br.com.swconsultoria/java-efd-icms.svg?label=Maven%20Central)](https://search.maven.org/artifact/br.com.swconsultoria/java-efd-icms/3.21.2/jar)
+# Java-Efd-Icms [![MIT License](https://img.shields.io/github/license/Samuel-Oliveira/Java-Efd-Icms.svg) ](https://github.com/Samuel-Oliveira/Java-Efd-Icms/blob/master/LICENSE) [![Maven Central](https://img.shields.io/maven-central/v/br.com.swconsultoria/java-efd-icms.svg?label=Maven%20Central)](https://search.maven.org/artifact/br.com.swconsultoria/java-efd-icms/3.25.1/jar)
 Projeto Para implementação de Efd-Icms(Escrituação Fiscal Digital Icms/Pis) em ambientes Java de Forma Facilitada.
 
 ## Dúvidas, Sugestões ou Consultoria
@@ -23,7 +23,7 @@ Para Iniciar :
 <dependency>
   <groupId>br.com.swconsultoria</groupId>
   <artifactId>java-efd-icms</artifactId>
-  <version>3.21.2</version>
+  <version>3.25.1</version>
 </dependency>
 ```
 
@@ -31,6 +31,13 @@ Veja a Wiki https://github.com/Samuel-Oliveira/Java-Efd-Icms/wiki, para ter um T
 ________________________________________________________________________________________________
 
 # Historico de Versões
+
+## v3.25.1 - 23/12/2026
+
+- Layout 2027 (leiaute 021), conforme manual 3.2.5 e Nota Técnica 2026.001 v1.0. Os campos abaixo só são gerados quando `DT_INI` do Registro 0000 for a partir de 01/01/2027:
+  - `IND_BENEFICIO` nos registros C197, C597, D197, D737, E111, E220 e 1921.
+  - `COD_PROD` no registro C180.
+  - `IND_BENEFICIO` é obrigatório sempre em E111, E220 e 1921; em C197, C597, D197 e D737, quando o terceiro dígito do `COD_AJ` for diferente de 9. A lib não valida.
 
 ## v3.21.2 - 26/09/2026
 

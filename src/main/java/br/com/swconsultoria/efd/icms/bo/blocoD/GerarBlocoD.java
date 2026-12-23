@@ -125,7 +125,7 @@ public class GerarBlocoD {
                         // REGISTROD197
                         if (!Util.isEmpty(registroD195.getRegistroD197())) {
                             registroD195.getRegistroD197().forEach(registroD197 -> {
-                                GerarRegistroD197.gerar(registroD197, sbr);
+                                GerarRegistroD197.gerar(efdIcms, registroD197, sbr);
                                 efdIcms.getContadoresBlocoD().incrementar(BlocoDEnum.RegistroD197);
                             });
                         }
@@ -351,7 +351,7 @@ public class GerarBlocoD {
                         // REGISTROD737
                         if (!Util.isEmpty(registroD735.getRegistroD737())) {
                             registroD735.getRegistroD737().forEach(registroD737 -> {
-                                GerarRegistroD737.gerar(registroD737, sbr);
+                                GerarRegistroD737.gerar(efdIcms, registroD737, sbr);
                                 efdIcms.getContadoresBlocoD().incrementar(BlocoDEnum.RegistroD737);
                             });
                         }

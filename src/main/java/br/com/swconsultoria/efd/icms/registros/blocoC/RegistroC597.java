@@ -20,6 +20,7 @@ public class RegistroC597 {
     private String aliq_icms;
     private String vl_icms;
     private String vl_outros;
+    private String ind_beneficio;
 
     /**
      * @return the cod_aj
@@ -117,6 +118,14 @@ public class RegistroC597 {
      */
     public void setVl_outros(String vl_outros) {
         this.vl_outros = vl_outros;
+    }
+
+    public String getInd_beneficio() {
+        return ind_beneficio;
+    }
+
+    public void setInd_beneficio(String ind_beneficio) {
+        this.ind_beneficio = ind_beneficio;
     }
 
     /**

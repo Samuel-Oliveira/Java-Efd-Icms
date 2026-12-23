@@ -1,5 +1,6 @@
 package br.com.swconsultoria.efd.icms.bo.blocoC;
 
+import br.com.swconsultoria.efd.icms.registros.EfdIcms;
 import br.com.swconsultoria.efd.icms.registros.blocoC.RegistroC197;
 import br.com.swconsultoria.efd.icms.util.Util;
 
@@ -8,7 +9,7 @@ import br.com.swconsultoria.efd.icms.util.Util;
  */
 public class GerarRegistroC197 {
 
-    public static StringBuilder gerar(RegistroC197 registroC197, StringBuilder sb) {
+    public static StringBuilder gerar(EfdIcms efdIcms, RegistroC197 registroC197, StringBuilder sb) {
 
         sb.append("|").append(Util.preencheRegistro(registroC197.getReg()));
         sb.append("|").append(Util.preencheRegistro(registroC197.getCod_aj()));
@@ -18,6 +19,9 @@ public class GerarRegistroC197 {
         sb.append("|").append(Util.preencheRegistro(registroC197.getAliq_icms()));
         sb.append("|").append(Util.preencheRegistro(registroC197.getVl_icms()));
         sb.append("|").append(Util.preencheRegistro(registroC197.getVl_outros()));
+        if (Util.versao2027(efdIcms.getBloco0().getRegistro0000().getDt_ini())) {
+            sb.append("|").append(Util.preencheRegistro(registroC197.getInd_beneficio()));
+        }
         sb.append("|").append('\n');
 
         return sb;

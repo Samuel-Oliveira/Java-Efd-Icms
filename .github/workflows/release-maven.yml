@@ -2,6 +2,10 @@ name: Liberar nova versão Maven
 
 on:
   workflow_dispatch:
+    inputs:
+      version:
+        description: 'Versao a publicar, ex.: 3.25.1'
+        required: true
   push:
     tags:
       - '3.*'
@@ -24,6 +28,38 @@ jobs:
           java-version: '8'
           distribution: 'temurin'
           cache: maven
+
+      - name: Verify release version
+        env:
+          INPUT_VERSION: ${{ github.event.inputs.version }}
+        run: |
+          # O pom e a fonte da verdade da versao. Reescrever o pom aqui, com
+          # versions:set, era desnecessario e deixava o deploy depender de uma
+          # etapa a mais; esta etapa so confere que pom e tag concordam.
+          VERSION="$INPUT_VERSION"
+          if [ -z "$VERSION" ]; then
+            VERSION="${GITHUB_REF_NAME}"
+          fi
+          if [ -z "$VERSION" ]; then
+            echo "Versao nao determinada: informe o input ou use uma tag 3.x" >&2
+            exit 1
+          fi
+          mvn -v
+          # maven-help-plugin com versao fixa: sem ela o Maven pega a ultima, e a 3.6.0
+          # (17/11/2026) fez esta etapa falhar no release da 4.3.2 da Java_NFe. Sem o -q na segunda
+          # tentativa, o erro do Maven aparece no log em vez de sumir no $(...).
+          HELP=org.apache.maven.plugins:maven-help-plugin:3.5.1:evaluate
+          if ! POM_VERSION=$(mvn -q -DforceStdout $HELP -Dexpression=project.version); then
+            mvn $HELP -Dexpression=project.version || true
+            echo "Nao foi possivel ler a versao do pom; nada foi publicado no Maven Central." >&2
+            exit 1
+          fi
+          if [ "$VERSION" != "$POM_VERSION" ]; then
+            echo "Versao pedida ($VERSION) difere da do pom ($POM_VERSION)." >&2
+            echo "Ajuste o pom e refaca a tag; nada foi publicado no Maven Central." >&2
+            exit 1
+          fi
+          echo "Publicando versao $VERSION"
 
       - name: Build and test with Java 8
         run: |
